@@ -1,0 +1,13 @@
+[package]
+name = "diagrama"
+version = "0.1.0"
+edition = "2021"
+description = "A tiny pure-Rust diagram engine for AI agents — declarative DSL, deterministic layout, SVG renderer, CLI, web viewer, and MCP server"
+license = "GPL-3.0-or-later"
+
+[dependencies]
+
+[profile.release]
+opt-level = "z"
+lto = "thin"
+strip = true

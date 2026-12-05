@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>diagrama — viewer</title>
+<style>
+  :root { --bg:#0f172a; --panel:#1e293b; --fg:#e2e8f0; --mut:#94a3b8; --acc:#38bdf8; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background:var(--bg); color:var(--fg); height:100vh; display:flex; flex-direction:column; }
+  header { display:flex; gap:8px; align-items:center; padding:8px 14px; background:var(--panel); border-bottom:1px solid #334155; }
+  header b { font-size:15px; letter-spacing:.4px; }
+  header .sp { flex:1; }
+  button, input { background:#0b1220; color:var(--fg); border:1px solid #334155; border-radius:8px; padding:6px 12px; font-size:13px; }
+  button { cursor:pointer; }
+  button:hover { border-color:var(--acc); }
+  main { flex:1; display:flex; min-height:0; }
+  #canvas { flex:1; overflow:hidden; background:#fff; position:relative; }
+  #canvas svg { width:100%; height:100%; display:block; cursor:grab; }
+  #canvas svg:active { cursor:grabbing; }
+  #canvas g[data-id] { cursor:pointer; }
+  #canvas g[data-id].sel path, #canvas g[data-id].sel rect, #canvas g[data-id].sel circle { stroke:var(--acc) !important; stroke-width:3 !important; }
+  #canvas g[data-id].hit rect, #canvas g[data-id].hit circle, #canvas g[data-id].hit path { filter:brightness(1.08); }
+  aside { width:290px; background:var(--panel); border-left:1px solid #334155; padding:12px; overflow:auto; font-size:13px; }
+  aside h3 { margin:0 0 8px; font-size:13px; color:var(--mut); text-transform:uppercase; letter-spacing:.6px; }
+  aside .kv { margin:2px 0; }
+  aside .kv b { color:var(--acc); }
+  aside .nb { display:inline-block; background:#0b1220; border:1px solid #334155; border-radius:999px; padding:2px 9px; margin:2px 2px 0 0; font-size:12px; }
+  #editor { display:flex; flex-direction:column; height:34vh; min-height:160px; border-top:1px solid #334155; background:#0b1220; }
+  #editor .bar { display:flex; gap:8px; padding:6px 12px; align-items:center; }
+  #src { flex:1; resize:none; background:#0b1220; color:#d1e0f0; border:none; outline:none; padding:10px 14px; font-family:ui-monospace, monospace; font-size:12.5px; line-height:1.5; }
+  #diags { padding:4px 14px 10px; max-height:80px; overflow:auto; font-size:12px; }
+  #diags .w { color:#fbbf24; } #diags .e { color:#f87171; }
+  #hint { position:absolute; right:10px; bottom:10px; color:#64748b; font-size:11px; background:#ffffffcc; padding:2px 8px; border-radius:6px; }
+</style>
+</head>
+<body>
+<header>
+  <b>diagrama</b>
+  <span id="stats" style="color:var(--mut);font-size:12px"></span>
+  <span class="sp"></span>
+  <input id="search" placeholder="szukaj wezla..." style="width:170px">
+  <button id="fit">dopasuj</button>
+  <button id="dl">pobierz SVG</button>
+</header>
+<main>
+  <div id="canvas"><span id="hint">scroll = zoom · drag = pan · klik = wezel</span></div>
+  <aside>
+    <h3>Node</h3>
+    <div id="info" style="color:var(--mut)">kliknij wezel na diagramie</div>
+  </aside>
+</main>
+<div id="editor">
+  <div class="bar">
+    <span style="color:var(--mut);font-size:12px">DSL</span>
+    <button id="render">▶ render (ctrl+enter)</button>
+    <span style="flex:1"></span>
+    <span style="color:var(--mut);font-size:11px">Ctrl+Enter = render</span>
+  </div>
+  <textarea id="src" spellcheck="false"></textarea>
+  <div id="diags"></div>
+</div>
+<script>
+let graph = null, svgEl = null;
+let view = { x:0, y:0, w:800, h:600 };
+const canvas = document.getElementById('canvas');
+
+function setState(st) {
+  document.getElementById('src').value = st.script;
+  renderDiags(st.diagnostics);
+  mount(st);
+}
+
+function mount(st) {
+  graph = st.graph;
+  canvas.querySelectorAll('svg').forEach(e => e.remove());
+  if (st.svg) {
+    const wrap = document.createElement('div');
+    wrap.innerHTML = st.svg;
+    svgEl = wrap.querySelector('svg');
+    canvas.prepend(svgEl);
+    view = { x:0, y:0, w:+st.svg.viewBox.baseVal?.width || 800, h:+st.svg.viewBox.baseVal?.height || 600 };
+    applyView();
+    bindNodes();
+  }
+  document.getElementById('stats').textContent =
+    graph ? `${graph.nodes.length} wezlow · ${graph.edges.length} krawedzi` : '';
+}
+
+function applyView() {
+  if (svgEl) svgEl.setAttribute('viewBox', `${view.x} ${view.y} ${view.w} ${view.h}`);
+}
+
+function bindNodes() {
+  svgEl.querySelectorAll('g[data-id]').forEach(g => {
+    g.addEventListener('click', ev => {
+      ev.stopPropagation();
+      svgEl.querySelectorAll('g[data-id].sel').forEach(x => x.classList.remove('sel'));
+      g.classList.add('sel');
+      showNode(g.getAttribute('data-id'));
+    });
+  });
+}
+
+function showNode(id) {
+  const info = document.getElementById('info');
+  if (!graph) return;
+  const n = graph.nodes.find(n => n.id === id);
+  if (!n) return;
+  const outs = graph.edges.filter(e => e.from === id).map(e => `${e.to}${e.label ? ' ('+e.label+')' : ''}`);
+  const ins = graph.edges.filter(e => e.to === id).map(e => e.from);
+  info.innerHTML = `<div class="kv"><b>id:</b> ${n.id}</div>` +
+    `<div class="kv"><b>ksztalt:</b> ${n.shape}</div>` +
+    `<div class="kv"><b>opis:</b> ${esc(n.label)}</div>` +
+    `<div class="kv"><b>we:</b> ${ins.map(x=>`<span class="nb">${esc(x)}</span>`).join('') || '—'}</div>` +
+    `<div class="kv"><b>wy:</b> ${outs.map(x=>`<span class="nb">${esc(x)}</span>`).join('') || '—'}</div>`;
+}
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+// pan & zoom
+canvas.addEventListener('wheel', ev => {
+  ev.preventDefault();
+  if (!svgEl) return;
+  const f = ev.deltaY < 0 ? 0.9 : 1.1;
+  const r = canvas.getBoundingClientRect();
+  const mx = view.x + (ev.clientX - r.left) / r.width * view.w;
+  const my = view.y + (ev.clientY - r.top) / r.height * view.h;
+  view.w *= f; view.h *= f;
+  view.x = mx - (ev.clientX - r.left) / r.width * view.w;
+  view.y = my - (ev.clientY - r.top) / r.height * view.h;
+  applyView();
+}, { passive:false });
+
+let drag = null;
+canvas.addEventListener('mousedown', ev => { drag = { x:ev.clientX, y:ev.clientY, vx:view.x, vy:view.y }; });
+window.addEventListener('mousemove', ev => {
+  if (!drag || !svgEl) return;
+  const r = canvas.getBoundingClientRect();
+  view.x = drag.vx - (ev.clientX - drag.x) / r.width * view.w;
+  view.y = drag.vy - (ev.clientY - drag.y) / r.height * view.h;
+  applyView();
+});
+window.addEventListener('mouseup', () => drag = null);
+
+document.getElementById('fit').onclick = () => {
+  if (graph) { view = { x:0, y:0, w:graph.width + 40, h:graph.height + 40 }; applyView(); }
+};
+
+document.getElementById('dl').onclick = () => {
+  if (!svgEl) return;
+  const blob = new Blob([new XMLSerializer().serializeToString(svgEl)], { type:'image/svg+xml' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'diagram.svg';
+  a.click();
+};
+
+document.getElementById('search').oninput = ev => {
+  const q = ev.target.value.trim().toLowerCase();
+  if (!svgEl) return;
+  svgEl.querySelectorAll('g[data-id]').forEach(g => {
+    const id = g.getAttribute('data-id').toLowerCase();
+    g.classList.toggle('hit', q && id.includes(q));
+  });
+};
+
+async function doRender() {
+  const script = document.getElementById('src').value;
+  const r = await fetch('/api/eval', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ script }) });
+  setState(await r.json());
+}
+document.getElementById('render').onclick = doRender;
+document.getElementById('src').addEventListener('keydown', ev => {
+  if ((ev.ctrlKey || ev.metaKey) && ev.key === 'Enter') doRender();
+});
+
+fetch('/api/state').then(r => r.json()).then(setState);
+</script>
+</body>
+</html>

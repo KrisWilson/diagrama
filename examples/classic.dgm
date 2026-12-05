@@ -1,0 +1,13 @@
+# klasyczny schemat blokowy (jak na legendzie)
+title "Schemat blokowy"
+direction TB
+start = term("START")
+data = io("Wprowadz(a)")
+op = process("P = a*a")
+cond = decision("czy a = 0?")
+konec = term("KONIEC")
+start -> data
+data -> op
+op -> cond
+cond -> op "tak"
+cond -> konec "nie"

@@ -1,0 +1,15 @@
+title "Architektura web app"
+direction LR
+client = cloud("Przeglądarka")
+gw = service("API Gateway")
+auth = service("auth", fill="#e0f2fe")
+core = service("core", fill="#e0f2fe")
+db = db("Postgres", fill="#fef3c7")
+queue = service("RabbitMQ", fill="#fce7f3")
+group "Backend" { auth core }
+auth -> core "verify"
+core -> db "sql"
+core -> queue "pub"
+gw -> core "rpc"
+gw -> auth "rpc"
+client -> gw "https"

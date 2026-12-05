@@ -1,0 +1,23 @@
+title "HTTP server — obsługa zapytania"
+direction TB
+start = term("START: zapytanie na :http_port")
+srv = service("ThreadTCPServer\n(daemon thread, serve_forever)")
+hand = process("Handler: do_GET / do_POST")
+api = decision("path zaczyna się od /api?")
+static = process("pliki statyczne (root_path)\nprzez super().do_GET()")
+endp = decision("endpoint?")
+st = io("/api/status\nGET: {status: ok, datetime}\nPOST: 401")
+cf = io("/api/{server, reservedIP, arch_file,\narch_folder, specificBoot}")
+nf = term("404")
+load = process("GET: load_yaml_for_http -> JSON\nPOST: save_config_from_post")
+done = io("200 {job: done} lub 500 {job: błąd}")
+start -> srv
+srv -> hand
+hand -> api
+api -> static "nie"
+api -> endp "tak"
+endp -> st "status"
+endp -> cf "konfiguracja"
+endp -> nf "inny"
+cf -> load
+load -> done

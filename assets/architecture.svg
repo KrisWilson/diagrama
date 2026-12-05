@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1164 214" width="1164" height="214" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+<rect width="1164" height="214" fill="#ffffff"/>
+<text x="582" y="20" font-size="17" font-weight="700" text-anchor="middle" fill="#0f172a">Architektura web app</text>
+<rect x="510.0" y="47.5" width="428.0" height="110.7" rx="14" fill="none" stroke="#334155" stroke-opacity="0.45" stroke-dasharray="6 5"/>
+<text x="522.0" y="65.5" font-size="12" font-weight="600" fill="#0f172a" fill-opacity="0.75">Backend</text>
+<path d="M 692.0 108.5 L 756.0 109.2" fill="none" stroke="#475569" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M 756.0 109.2 L 746.0 113.6 L 746.0 104.6 Z" fill="#475569"/>
+<path d="M 916.0 109.2 L 949.5 109.2 L 949.5 57.0 L 983.0 57.0" fill="none" stroke="#475569" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M 983.0 57.0 L 973.0 61.5 L 973.0 52.5 Z" fill="#475569"/>
+<path d="M 916.0 109.2 L 948.0 109.2 L 948.0 163.0 L 980.0 163.0" fill="none" stroke="#475569" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M 980.0 163.0 L 970.0 167.5 L 970.0 158.5 Z" fill="#475569"/>
+<path d="M 468.0 108.1 L 612.0 108.1 L 612.0 109.2 L 756.0 109.2" fill="none" stroke="#475569" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M 756.0 109.2 L 746.0 113.7 L 746.0 104.7 Z" fill="#475569"/>
+<path d="M 468.0 108.1 L 532.0 108.5" fill="none" stroke="#475569" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M 532.0 108.5 L 522.0 112.9 L 522.0 103.9 Z" fill="#475569"/>
+<path d="M 244.0 107.5 L 308.0 108.1" fill="none" stroke="#475569" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M 308.0 108.1 L 298.0 112.5 L 298.0 103.5 Z" fill="#475569"/>
+<text x="724.0" y="112.8" font-size="12" font-weight="600" text-anchor="middle" fill="#ffffff" stroke="#ffffff" stroke-width="6" stroke-linejoin="round">verify</text>
+<text x="724.0" y="112.8" font-size="12" font-weight="600" text-anchor="middle" fill="#0f172a">verify</text>
+<text x="949.5" y="87.1" font-size="12" font-weight="600" text-anchor="middle" fill="#ffffff" stroke="#ffffff" stroke-width="6" stroke-linejoin="round">sql</text>
+<text x="949.5" y="87.1" font-size="12" font-weight="600" text-anchor="middle" fill="#0f172a">sql</text>
+<text x="948.0" y="140.1" font-size="12" font-weight="600" text-anchor="middle" fill="#ffffff" stroke="#ffffff" stroke-width="6" stroke-linejoin="round">pub</text>
+<text x="948.0" y="140.1" font-size="12" font-weight="600" text-anchor="middle" fill="#0f172a">pub</text>
+<text x="540.0" y="112.1" font-size="12" font-weight="600" text-anchor="middle" fill="#ffffff" stroke="#ffffff" stroke-width="6" stroke-linejoin="round">rpc</text>
+<text x="540.0" y="112.1" font-size="12" font-weight="600" text-anchor="middle" fill="#0f172a">rpc</text>
+<text x="500.0" y="112.3" font-size="12" font-weight="600" text-anchor="middle" fill="#ffffff" stroke="#ffffff" stroke-width="6" stroke-linejoin="round">rpc</text>
+<text x="500.0" y="112.3" font-size="12" font-weight="600" text-anchor="middle" fill="#0f172a">rpc</text>
+<text x="276.0" y="111.8" font-size="12" font-weight="600" text-anchor="middle" fill="#ffffff" stroke="#ffffff" stroke-width="6" stroke-linejoin="round">https</text>
+<text x="276.0" y="111.8" font-size="12" font-weight="600" text-anchor="middle" fill="#0f172a">https</text>
+<g data-id="client" data-shape="cloud"><title>client: Przeglądarka</title>
+<path d="M 90.0 127.1 C 46.0 127.1, 32.8 111.7, 63.6 106.1 C 54.8 93.5, 103.2 86.5, 125.2 94.9 C 142.8 80.9, 200.0 83.7, 202.2 99.1 C 235.2 101.9, 235.2 117.3, 208.8 122.9 C 195.6 129.9, 123.0 131.3, 90.0 127.1 Z" fill="#f8fafc" stroke="#334155" stroke-width="1.8" stroke-linejoin="round"/><text x="134.0" y="112.5" font-size="13" text-anchor="middle" fill="#0f172a">Przeglądarka</text>
+</g>
+<g data-id="gw" data-shape="service"><title>gw: API Gateway</title>
+<rect x="308.0" y="81.1" width="160.0" height="54.0" rx="12" fill="#f8fafc" stroke="#334155" stroke-width="1.8" stroke-linejoin="round"/><text x="388.0" y="113.1" font-size="13" text-anchor="middle" fill="#0f172a">API Gateway</text>
+</g>
+<g data-id="auth" data-shape="service"><title>auth: auth</title>
+<rect x="532.0" y="81.5" width="160.0" height="54.0" rx="12" fill="#e0f2fe" stroke="#334155" stroke-width="1.8" stroke-linejoin="round"/><text x="612.0" y="113.5" font-size="13" text-anchor="middle" fill="#0f172a">auth</text>
+</g>
+<g data-id="core" data-shape="service"><title>core: core</title>
+<rect x="756.0" y="82.2" width="160.0" height="54.0" rx="12" fill="#e0f2fe" stroke="#334155" stroke-width="1.8" stroke-linejoin="round"/><text x="836.0" y="114.2" font-size="13" text-anchor="middle" fill="#0f172a">core</text>
+</g>
+<g data-id="db" data-shape="db"><title>db: Postgres</title>
+<path d="M 983.0 33.0 a 77.0 9.0 0 0 1 154.0 0 v 48.0 a 77.0 9.0 0 0 1 -154.0 0 z" fill="#fef3c7" stroke="#334155" stroke-width="1.8" stroke-linejoin="round"/><path d="M 983.0 33.0 a 77.0 9.0 0 0 1 154.0 0" fill="none" stroke="#334155" stroke-width="1.4"/><text x="1060.0" y="62.0" font-size="13" text-anchor="middle" fill="#0f172a">Postgres</text>
+</g>
+<g data-id="queue" data-shape="service"><title>queue: RabbitMQ</title>
+<rect x="980.0" y="136.0" width="160.0" height="54.0" rx="12" fill="#fce7f3" stroke="#334155" stroke-width="1.8" stroke-linejoin="round"/><text x="1060.0" y="168.0" font-size="13" text-anchor="middle" fill="#0f172a">RabbitMQ</text>
+</g>
+</svg>
