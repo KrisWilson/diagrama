@@ -1,4 +1,4 @@
-title "Docker Compose — Small Boot Server"
+title "Docker Compose — SBS + Zabbix"
 direction TB
 browser = cloud("Przeglądarka")
 web = service("web-frontend\nsbs-web-container\nnpm run dev, port 8443")
@@ -7,9 +7,19 @@ irc = service("irc-server\nsbs-irc-server\nhost net (ergo)")
 pxe = db("/etc/pxe\n(./Small-Boot-Server/data)")
 www = db("/app\n(./Small-Boot-Server-WWW/data)")
 ircd = db("/ircd\n(./irc-data)")
+zweb = service("zabbix-web\n(nginx, port 8080)")
+zsrv = service("zabbix-server\n(port 10051)")
+zdb = db("zabbix-db\n(Postgres 16, healthcheck)")
+zvol = db("zabbix_postgres_data\n(named volume)")
 group "sbs-internal-net (bridge, 172.28.0.0/24)" { web }
+group "zabbix-net (bridge)" { zweb zsrv zdb }
 browser -> web "https 8443"
+browser -> zweb "http 8080"
 web -> sbs "pxe-server (host-gateway)"
-sbs -> pxe
 web -> www
+sbs -> pxe
 irc -> ircd
+zweb -> zsrv "depends: started"
+zsrv -> zdb "depends: healthy"
+zdb -> zvol
+zsrv -> zvol

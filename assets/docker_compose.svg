@@ -1,59 +1,97 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 708 508" width="708" height="508" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
-<rect width="708" height="508" fill="#ffffff"/>
-<text x="354" y="20" font-size="17" font-weight="700" text-anchor="middle" fill="#0f172a">Docker Compose — Small Boot Server</text>
-<rect x="167.8" y="130.0" width="255.6" height="110.0" rx="14" fill="none" stroke="#334155" stroke-opacity="0.45" stroke-dasharray="6 5"/>
-<text x="179.8" y="148.0" font-size="12" font-weight="600" fill="#0f172a" fill-opacity="0.75">sbs-internal-net (bridge, 172.28.0.0/24)</text>
-<path d="M 278.2 94.0 L 278.2 129.0 L 295.6 129.0 L 295.6 164.0" fill="none" stroke="#475569" stroke-width="1.8" stroke-linejoin="round"/>
-<path d="M 295.6 164.0 L 291.1 154.0 L 300.1 154.0 Z" fill="#475569"/>
-<path d="M 295.6 218.0 L 295.6 256.0 L 192.2 256.0 L 192.2 294.0" fill="none" stroke="#475569" stroke-width="1.8" stroke-linejoin="round"/>
-<path d="M 192.2 294.0 L 187.7 284.0 L 196.7 284.0 Z" fill="#475569"/>
-<path d="M 192.2 348.0 L 192.2 383.0 L 282.2 383.0 L 282.2 418.0" fill="none" stroke="#475569" stroke-width="1.8" stroke-linejoin="round"/>
-<path d="M 282.2 418.0 L 277.7 408.0 L 286.7 408.0 Z" fill="#475569"/>
-<path d="M 295.6 218.0 L 295.6 253.0 L 545.4 253.0 L 545.4 288.0" fill="none" stroke="#475569" stroke-width="1.8" stroke-linejoin="round"/>
-<path d="M 545.4 288.0 L 540.9 278.0 L 549.9 278.0 Z" fill="#475569"/>
-<path d="M 514.2 86.0 L 514.2 122.0 L 524.4 122.0 L 524.4 158.0" fill="none" stroke="#475569" stroke-width="1.8" stroke-linejoin="round"/>
-<path d="M 524.4 158.0 L 519.9 148.0 L 528.9 148.0 Z" fill="#475569"/>
-<text x="278.2" y="115.5" font-size="12" font-weight="600" text-anchor="middle" fill="#ffffff" stroke="#ffffff" stroke-width="6" stroke-linejoin="round">https 8443</text>
-<text x="278.2" y="115.5" font-size="12" font-weight="600" text-anchor="middle" fill="#0f172a">https 8443</text>
-<text x="243.9" y="260.0" font-size="12" font-weight="600" text-anchor="middle" fill="#ffffff" stroke="#ffffff" stroke-width="6" stroke-linejoin="round">pxe-server (host-gateway)</text>
-<text x="243.9" y="260.0" font-size="12" font-weight="600" text-anchor="middle" fill="#0f172a">pxe-server (host-gateway)</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 883 638" width="883" height="638" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+<rect width="883" height="638" fill="#ffffff"/>
+<text x="441" y="20" font-size="17" font-weight="700" text-anchor="middle" fill="#0f172a">Docker Compose — SBS + Zabbix</text>
+<rect x="297.6" y="130.0" width="255.6" height="110.0" rx="14" fill="none" stroke="#334155" stroke-opacity="0.45" stroke-dasharray="6 5"/>
+<text x="309.6" y="148.0" font-size="12" font-weight="600" fill="#0f172a" fill-opacity="0.75">sbs-internal-net (bridge, 172.28.0.0/24)</text>
+<rect x="2.0" y="130.0" width="364.0" height="376.0" rx="14" fill="none" stroke="#334155" stroke-opacity="0.45" stroke-dasharray="6 5"/>
+<text x="14.0" y="148.0" font-size="12" font-weight="600" fill="#0f172a" fill-opacity="0.75">zabbix-net (bridge)</text>
+<path d="M 309.3 94.0 L 309.3 129.0 L 425.4 129.0 L 425.4 164.0" fill="none" stroke="#475569" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M 425.4 164.0 L 420.9 154.0 L 429.9 154.0 Z" fill="#475569"/>
+<path d="M 309.3 94.0 L 309.3 129.0 L 202.2 129.0 L 202.2 164.0" fill="none" stroke="#475569" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M 202.2 164.0 L 197.7 154.0 L 206.7 154.0 Z" fill="#475569"/>
+<path d="M 425.4 218.0 L 425.4 256.0 L 366.7 256.0 L 366.7 294.0" fill="none" stroke="#475569" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M 366.7 294.0 L 362.2 284.0 L 371.2 284.0 Z" fill="#475569"/>
+<path d="M 425.4 218.0 L 425.4 253.0 L 719.9 253.0 L 719.9 288.0" fill="none" stroke="#475569" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M 719.9 288.0 L 715.4 278.0 L 724.4 278.0 Z" fill="#475569"/>
+<path d="M 366.7 348.0 L 366.7 383.0 L 513.4 383.0 L 513.4 418.0" fill="none" stroke="#475569" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M 513.4 418.0 L 508.9 408.0 L 517.9 408.0 Z" fill="#475569"/>
+<path d="M 617.2 86.0 L 617.2 122.0 L 654.2 122.0 L 654.2 158.0" fill="none" stroke="#475569" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M 654.2 158.0 L 649.7 148.0 L 658.7 148.0 Z" fill="#475569"/>
+<path d="M 202.2 218.0 L 202.2 256.0 L 104.0 256.0 L 104.0 294.0" fill="none" stroke="#475569" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M 104.0 294.0 L 99.5 284.0 L 108.5 284.0 Z" fill="#475569"/>
+<path d="M 104.0 348.0 L 104.0 383.0 L 220.6 383.0 L 220.6 418.0" fill="none" stroke="#475569" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M 220.6 418.0 L 216.1 408.0 L 225.1 408.0 Z" fill="#475569"/>
+<path d="M 220.6 484.0 L 220.6 516.0 L 340.2 516.0 L 340.2 548.0" fill="none" stroke="#475569" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M 340.2 548.0 L 335.7 538.0 L 344.7 538.0 Z" fill="#475569"/>
+<path d="M 104.0 348.0 L 104.0 448.0 L 340.2 448.0 L 340.2 548.0" fill="none" stroke="#475569" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M 340.2 548.0 L 335.7 538.0 L 344.7 538.0 Z" fill="#475569"/>
+<text x="367.4" y="133.0" font-size="12" font-weight="600" text-anchor="middle" fill="#ffffff" stroke="#ffffff" stroke-width="6" stroke-linejoin="round">https 8443</text>
+<text x="367.4" y="133.0" font-size="12" font-weight="600" text-anchor="middle" fill="#0f172a">https 8443</text>
+<text x="255.8" y="133.0" font-size="12" font-weight="600" text-anchor="middle" fill="#ffffff" stroke="#ffffff" stroke-width="6" stroke-linejoin="round">http 8080</text>
+<text x="255.8" y="133.0" font-size="12" font-weight="600" text-anchor="middle" fill="#0f172a">http 8080</text>
+<text x="396.1" y="260.0" font-size="12" font-weight="600" text-anchor="middle" fill="#ffffff" stroke="#ffffff" stroke-width="6" stroke-linejoin="round">pxe-server (host-gateway)</text>
+<text x="396.1" y="260.0" font-size="12" font-weight="600" text-anchor="middle" fill="#0f172a">pxe-server (host-gateway)</text>
+<text x="153.1" y="260.0" font-size="12" font-weight="600" text-anchor="middle" fill="#ffffff" stroke="#ffffff" stroke-width="6" stroke-linejoin="round">depends: started</text>
+<text x="153.1" y="260.0" font-size="12" font-weight="600" text-anchor="middle" fill="#0f172a">depends: started</text>
+<text x="162.3" y="387.0" font-size="12" font-weight="600" text-anchor="middle" fill="#ffffff" stroke="#ffffff" stroke-width="6" stroke-linejoin="round">depends: healthy</text>
+<text x="162.3" y="387.0" font-size="12" font-weight="600" text-anchor="middle" fill="#0f172a">depends: healthy</text>
 <g data-id="browser" data-shape="cloud"><title>browser: Przeglądarka</title>
-<path d="M 234.2 78.6 C 190.2 78.6, 177.0 63.2, 207.8 57.6 C 199.0 45.0, 247.4 38.0, 269.4 46.4 C 287.0 32.4, 344.2 35.2, 346.4 50.6 C 379.4 53.4, 379.4 68.8, 353.0 74.4 C 339.8 81.4, 267.2 82.8, 234.2 78.6 Z" fill="#f8fafc" stroke="#334155" stroke-width="1.8" stroke-linejoin="round"/><text x="278.2" y="64.0" font-size="13" text-anchor="middle" fill="#0f172a">Przeglądarka</text>
+<path d="M 265.3 78.6 C 221.3 78.6, 208.1 63.2, 238.9 57.6 C 230.1 45.0, 278.5 38.0, 300.5 46.4 C 318.1 32.4, 375.3 35.2, 377.5 50.6 C 410.5 53.4, 410.5 68.8, 384.1 74.4 C 370.9 81.4, 298.3 82.8, 265.3 78.6 Z" fill="#f8fafc" stroke="#334155" stroke-width="1.8" stroke-linejoin="round"/><text x="309.3" y="64.0" font-size="13" text-anchor="middle" fill="#0f172a">Przeglądarka</text>
 </g>
 <g data-id="web" data-shape="service"><title>web: web-frontend
 sbs-web-container
 npm run dev, port 8443</title>
-<rect x="189.8" y="164.0" width="211.6" height="54.0" rx="12" fill="#f8fafc" stroke="#334155" stroke-width="1.8" stroke-linejoin="round"/><text x="295.6" y="180.0" font-size="13" text-anchor="middle" fill="#0f172a">web-frontend</text>
-<text x="295.6" y="196.0" font-size="13" text-anchor="middle" fill="#0f172a">sbs-web-container</text>
-<text x="295.6" y="212.0" font-size="13" text-anchor="middle" fill="#0f172a">npm run dev, port 8443</text>
+<rect x="319.6" y="164.0" width="211.6" height="54.0" rx="12" fill="#f8fafc" stroke="#334155" stroke-width="1.8" stroke-linejoin="round"/><text x="425.4" y="180.0" font-size="13" text-anchor="middle" fill="#0f172a">web-frontend</text>
+<text x="425.4" y="196.0" font-size="13" text-anchor="middle" fill="#0f172a">sbs-web-container</text>
+<text x="425.4" y="212.0" font-size="13" text-anchor="middle" fill="#0f172a">npm run dev, port 8443</text>
 </g>
 <g data-id="sbs" data-shape="service"><title>sbs: smallbootserver
 sbs-container
 host net, NET_ADMIN/NET_RAW, IF=vm-br0</title>
-<rect x="24.0" y="294.0" width="336.4" height="54.0" rx="12" fill="#f8fafc" stroke="#334155" stroke-width="1.8" stroke-linejoin="round"/><text x="192.2" y="310.0" font-size="13" text-anchor="middle" fill="#0f172a">smallbootserver</text>
-<text x="192.2" y="326.0" font-size="13" text-anchor="middle" fill="#0f172a">sbs-container</text>
-<text x="192.2" y="342.0" font-size="13" text-anchor="middle" fill="#0f172a">host net, NET_ADMIN/NET_RAW, IF=vm-br0</text>
+<rect x="198.5" y="294.0" width="336.4" height="54.0" rx="12" fill="#f8fafc" stroke="#334155" stroke-width="1.8" stroke-linejoin="round"/><text x="366.7" y="310.0" font-size="13" text-anchor="middle" fill="#0f172a">smallbootserver</text>
+<text x="366.7" y="326.0" font-size="13" text-anchor="middle" fill="#0f172a">sbs-container</text>
+<text x="366.7" y="342.0" font-size="13" text-anchor="middle" fill="#0f172a">host net, NET_ADMIN/NET_RAW, IF=vm-br0</text>
 </g>
 <g data-id="irc" data-shape="service"><title>irc: irc-server
 sbs-irc-server
 host net (ergo)</title>
-<rect x="434.2" y="32.0" width="160.0" height="54.0" rx="12" fill="#f8fafc" stroke="#334155" stroke-width="1.8" stroke-linejoin="round"/><text x="514.2" y="48.0" font-size="13" text-anchor="middle" fill="#0f172a">irc-server</text>
-<text x="514.2" y="64.0" font-size="13" text-anchor="middle" fill="#0f172a">sbs-irc-server</text>
-<text x="514.2" y="80.0" font-size="13" text-anchor="middle" fill="#0f172a">host net (ergo)</text>
+<rect x="537.2" y="32.0" width="160.0" height="54.0" rx="12" fill="#f8fafc" stroke="#334155" stroke-width="1.8" stroke-linejoin="round"/><text x="617.2" y="48.0" font-size="13" text-anchor="middle" fill="#0f172a">irc-server</text>
+<text x="617.2" y="64.0" font-size="13" text-anchor="middle" fill="#0f172a">sbs-irc-server</text>
+<text x="617.2" y="80.0" font-size="13" text-anchor="middle" fill="#0f172a">host net (ergo)</text>
 </g>
 <g data-id="pxe" data-shape="db"><title>pxe: /etc/pxe
 (./Small-Boot-Server/data)</title>
-<path d="M 158.8 427.0 a 123.4 9.0 0 0 1 246.8 0 v 48.0 a 123.4 9.0 0 0 1 -246.8 0 z" fill="#f8fafc" stroke="#334155" stroke-width="1.8" stroke-linejoin="round"/><path d="M 158.8 427.0 a 123.4 9.0 0 0 1 246.8 0" fill="none" stroke="#334155" stroke-width="1.4"/><text x="282.2" y="448.0" font-size="13" text-anchor="middle" fill="#0f172a">/etc/pxe</text>
-<text x="282.2" y="464.0" font-size="13" text-anchor="middle" fill="#0f172a">(./Small-Boot-Server/data)</text>
+<path d="M 390.0 427.0 a 123.4 9.0 0 0 1 246.8 0 v 48.0 a 123.4 9.0 0 0 1 -246.8 0 z" fill="#f8fafc" stroke="#334155" stroke-width="1.8" stroke-linejoin="round"/><path d="M 390.0 427.0 a 123.4 9.0 0 0 1 246.8 0" fill="none" stroke="#334155" stroke-width="1.4"/><text x="513.4" y="448.0" font-size="13" text-anchor="middle" fill="#0f172a">/etc/pxe</text>
+<text x="513.4" y="464.0" font-size="13" text-anchor="middle" fill="#0f172a">(./Small-Boot-Server/data)</text>
 </g>
 <g data-id="www" data-shape="db"><title>www: /app
 (./Small-Boot-Server-WWW/data)</title>
-<path d="M 406.4 297.0 a 139.0 9.0 0 0 1 278.0 0 v 48.0 a 139.0 9.0 0 0 1 -278.0 0 z" fill="#f8fafc" stroke="#334155" stroke-width="1.8" stroke-linejoin="round"/><path d="M 406.4 297.0 a 139.0 9.0 0 0 1 278.0 0" fill="none" stroke="#334155" stroke-width="1.4"/><text x="545.4" y="318.0" font-size="13" text-anchor="middle" fill="#0f172a">/app</text>
-<text x="545.4" y="334.0" font-size="13" text-anchor="middle" fill="#0f172a">(./Small-Boot-Server-WWW/data)</text>
+<path d="M 580.9 297.0 a 139.0 9.0 0 0 1 278.0 0 v 48.0 a 139.0 9.0 0 0 1 -278.0 0 z" fill="#f8fafc" stroke="#334155" stroke-width="1.8" stroke-linejoin="round"/><path d="M 580.9 297.0 a 139.0 9.0 0 0 1 278.0 0" fill="none" stroke="#334155" stroke-width="1.4"/><text x="719.9" y="318.0" font-size="13" text-anchor="middle" fill="#0f172a">/app</text>
+<text x="719.9" y="334.0" font-size="13" text-anchor="middle" fill="#0f172a">(./Small-Boot-Server-WWW/data)</text>
 </g>
 <g data-id="ircd" data-shape="db"><title>ircd: /ircd
 (./irc-data)</title>
-<path d="M 447.4 167.0 a 77.0 9.0 0 0 1 154.0 0 v 48.0 a 77.0 9.0 0 0 1 -154.0 0 z" fill="#f8fafc" stroke="#334155" stroke-width="1.8" stroke-linejoin="round"/><path d="M 447.4 167.0 a 77.0 9.0 0 0 1 154.0 0" fill="none" stroke="#334155" stroke-width="1.4"/><text x="524.4" y="188.0" font-size="13" text-anchor="middle" fill="#0f172a">/ircd</text>
-<text x="524.4" y="204.0" font-size="13" text-anchor="middle" fill="#0f172a">(./irc-data)</text>
+<path d="M 577.2 167.0 a 77.0 9.0 0 0 1 154.0 0 v 48.0 a 77.0 9.0 0 0 1 -154.0 0 z" fill="#f8fafc" stroke="#334155" stroke-width="1.8" stroke-linejoin="round"/><path d="M 577.2 167.0 a 77.0 9.0 0 0 1 154.0 0" fill="none" stroke="#334155" stroke-width="1.4"/><text x="654.2" y="188.0" font-size="13" text-anchor="middle" fill="#0f172a">/ircd</text>
+<text x="654.2" y="204.0" font-size="13" text-anchor="middle" fill="#0f172a">(./irc-data)</text>
+</g>
+<g data-id="zweb" data-shape="service"><title>zweb: zabbix-web
+(nginx, port 8080)</title>
+<rect x="112.0" y="164.0" width="180.4" height="54.0" rx="12" fill="#f8fafc" stroke="#334155" stroke-width="1.8" stroke-linejoin="round"/><text x="202.2" y="188.0" font-size="13" text-anchor="middle" fill="#0f172a">zabbix-web</text>
+<text x="202.2" y="204.0" font-size="13" text-anchor="middle" fill="#0f172a">(nginx, port 8080)</text>
+</g>
+<g data-id="zsrv" data-shape="service"><title>zsrv: zabbix-server
+(port 10051)</title>
+<rect x="24.0" y="294.0" width="160.0" height="54.0" rx="12" fill="#f8fafc" stroke="#334155" stroke-width="1.8" stroke-linejoin="round"/><text x="104.0" y="318.0" font-size="13" text-anchor="middle" fill="#0f172a">zabbix-server</text>
+<text x="104.0" y="334.0" font-size="13" text-anchor="middle" fill="#0f172a">(port 10051)</text>
+</g>
+<g data-id="zdb" data-shape="db"><title>zdb: zabbix-db
+(Postgres 16, healthcheck)</title>
+<path d="M 97.2 427.0 a 123.4 9.0 0 0 1 246.8 0 v 48.0 a 123.4 9.0 0 0 1 -246.8 0 z" fill="#f8fafc" stroke="#334155" stroke-width="1.8" stroke-linejoin="round"/><path d="M 97.2 427.0 a 123.4 9.0 0 0 1 246.8 0" fill="none" stroke="#334155" stroke-width="1.4"/><text x="220.6" y="448.0" font-size="13" text-anchor="middle" fill="#0f172a">zabbix-db</text>
+<text x="220.6" y="464.0" font-size="13" text-anchor="middle" fill="#0f172a">(Postgres 16, healthcheck)</text>
+</g>
+<g data-id="zvol" data-shape="db"><title>zvol: zabbix_postgres_data
+(named volume)</title>
+<path d="M 240.2 557.0 a 100.0 9.0 0 0 1 200.0 0 v 48.0 a 100.0 9.0 0 0 1 -200.0 0 z" fill="#f8fafc" stroke="#334155" stroke-width="1.8" stroke-linejoin="round"/><path d="M 240.2 557.0 a 100.0 9.0 0 0 1 200.0 0" fill="none" stroke="#334155" stroke-width="1.4"/><text x="340.2" y="578.0" font-size="13" text-anchor="middle" fill="#0f172a">zabbix_postgres_data</text>
+<text x="340.2" y="594.0" font-size="13" text-anchor="middle" fill="#0f172a">(named volume)</text>
 </g>
 </svg>

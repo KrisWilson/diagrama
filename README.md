@@ -83,7 +83,7 @@ More examples:
 |---|---|
 | [`examples/classic.dgm`](examples/classic.dgm) | classic *schemat blokowy* with a *tak* back edge |
 | [`examples/architecture.dgm`](examples/architecture.dgm) | LR architecture: cloud, services, DB, group |
-| [`examples/docker_compose.dgm`](examples/docker_compose.dgm) | Docker Compose stack: networks, volumes, ports |
+| [`examples/docker_compose.dgm`](examples/docker_compose.dgm) | Docker Compose: boot server + Zabbix (networks, volumes, ports, healthchecks) |
 
 ![classic flowchart](assets/classic.png)
 ![architecture](assets/architecture.png)

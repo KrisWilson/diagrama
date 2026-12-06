@@ -85,7 +85,7 @@ Pozostałe przykłady:
 |---|---|
 | [`examples/classic.dgm`](examples/classic.dgm) | klasyczny schemat blokowy z powrotem *tak* |
 | [`examples/architecture.dgm`](examples/architecture.dgm) | architektura LR: chmura, serwisy, baza, grupa |
-| [`examples/docker_compose.dgm`](examples/docker_compose.dgm) | stack Docker Compose: sieci, wolumeny, porty |
+| [`examples/docker_compose.dgm`](examples/docker_compose.dgm) | stack Docker Compose: boot server + Zabbix (sieci, wolumeny, porty, healthchecki) |
 
 ![classic flowchart](assets/classic.png)
 ![architecture](assets/architecture.png)
