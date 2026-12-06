@@ -22,4 +22,3 @@ irc -> ircd
 zweb -> zsrv "depends: started"
 zsrv -> zdb "depends: healthy"
 zdb -> zvol
-zsrv -> zvol
