@@ -1,0 +1,15 @@
+title "Docker Compose — Small Boot Server"
+direction TB
+browser = cloud("Przeglądarka")
+web = service("web-frontend\nsbs-web-container\nnpm run dev, port 8443")
+sbs = service("smallbootserver\nsbs-container\nhost net, NET_ADMIN/NET_RAW, IF=vm-br0")
+irc = service("irc-server\nsbs-irc-server\nhost net (ergo)")
+pxe = db("/etc/pxe\n(./Small-Boot-Server/data)")
+www = db("/app\n(./Small-Boot-Server-WWW/data)")
+ircd = db("/ircd\n(./irc-data)")
+group "sbs-internal-net (bridge, 172.28.0.0/24)" { web }
+browser -> web "https 8443"
+web -> sbs "pxe-server (host-gateway)"
+sbs -> pxe
+web -> www
+irc -> ircd
