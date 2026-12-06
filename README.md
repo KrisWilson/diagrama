@@ -85,7 +85,6 @@ More examples:
 | [`examples/architecture.dgm`](examples/architecture.dgm) | LR architecture: cloud, services, DB, group |
 | [`examples/docker_compose.dgm`](examples/docker_compose.dgm) | Docker Compose: boot server + Zabbix (networks, volumes, ports, healthchecks) |
 
-![classic flowchart](assets/classic.png)
 ![architecture](assets/architecture.png)
 ![docker compose](assets/docker_compose.png)
 
